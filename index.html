@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIAL</title>
+<meta name="description" content="Portfólio do artista LIAL: as obras e as cidades onde elas estão.">
+<style>
+@font-face{font-family:Syne;src:url(fontes/syne.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fontes/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--noite:#15100e;--areia:#f6efe9;--tinta:#1b1412;--mut:#6a5d57;--ln:#e4dcd7;--verm:#c92f16;--lua:#ffcf8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Syne,"Instrument Sans",sans-serif;font-weight:800;margin:0;line-height:1}
+h2{font-size:clamp(30px,4.4vw,56px);letter-spacing:-.02em}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.faixa{padding-inline:max(18px,calc((100vw - 1280px)/2),4vw)}
+.sit{display:inline-flex;align-items:center;gap:8px}
+.sit::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#1f9d57}
+.sit.Vendida::before{background:#d3261b}.sit.Sob::before{background:#e58a17}
+
+.capa{position:relative;background:var(--noite);color:var(--areia);min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.capa::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(21 16 14/.82))}
+.capa div{position:relative;z-index:1;padding-block:28px clamp(24px,4vw,52px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
+.capa h1{font-size:clamp(92px,23vw,330px);line-height:.76;letter-spacing:-.045em}
+.capa nav{display:flex;gap:22px}
+.capa a{color:inherit;font-weight:600;padding-block:10px;text-underline-offset:6px}
+
+.mapa{background:var(--noite);color:var(--areia);padding-block:clamp(48px,7vw,96px)}
+.mapa>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.mapa svg{width:100%;height:auto;max-height:84vh;display:block;overflow:visible}
+.uf{fill:#8f2413;stroke:var(--noite);stroke-width:1.6;stroke-linejoin:round}
+.pino{cursor:pointer}.pino circle{fill:var(--lua);transition:r .2s}
+.pino .halo{fill:none;stroke:var(--lua);stroke-width:2;opacity:0}
+.pino[aria-pressed=true] .halo{opacity:1}
+.pino text{font-family:"Instrument Sans",sans-serif;font-weight:700}
+.pino .n{fill:var(--noite);text-anchor:middle;font-size:26px}
+.pino .c{fill:#fff;font-size:27px;paint-order:stroke;stroke:#5d150a;stroke-width:6px;stroke-linejoin:round}
+.pino:focus{outline:none}.pino:focus-visible .halo{opacity:1;stroke-width:5}
+.mapa p{margin:14px 0 0;color:#dccbc0}
+.lugares{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.lugares button,.filtros button{min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid #5a4a43;background:none}
+.lugares [aria-pressed=true]{background:var(--lua);border-color:var(--lua);color:var(--noite);font-weight:600}
+.aqui{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:20px 14px}
+.aqui button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font-size:15px;line-height:1.3}
+.aqui img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:8px}
+.aqui .sit{display:flex;color:#dccbc0;font-size:14px;margin-top:3px}
+
+.obras{padding-block:clamp(48px,7vw,96px)}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 34px}
+.filtros button{border-color:var(--ln)}.filtros [aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+#grade{columns:3 300px;column-gap:clamp(18px,3vw,44px)}
+.obra{display:block;width:100%;break-inside:avoid;margin:0 0 48px;padding:0;border:0;background:none;text-align:left}
+.obra img{width:100%;height:auto}
+.obra strong{display:block;margin-top:14px;font-size:20px;line-height:1.2;font-weight:600}
+.obra span{display:block;color:var(--mut)}.obra .sit{display:flex;color:var(--tinta)}
+.obra:hover strong{color:var(--verm)}
+@media(max-width:760px){.mapa>div{grid-template-columns:minmax(0,1fr)}#grade{columns:1}.obra{margin-bottom:40px}.pino .c{font-size:36px}.pino .n{font-size:32px}}
+footer{padding-block:28px;border-top:1px solid var(--ln);color:var(--mut)}
+
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;padding:0;background:#fff;color:var(--tinta)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.quadro{display:grid;place-items:center;height:100dvh;padding:clamp(12px,3vw,40px);background:#f4f1ee}
+.quadro img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 2*clamp(12px,3vw,40px))}
+.legenda{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;overflow-y:auto}
+.legenda h2{font-size:32px;overflow-wrap:anywhere}.legenda p{margin:14px 0 0}
+.acoes{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acoes button{min-height:48px;border:1px solid var(--ln);border-radius:4px;background:#fff}
+.acoes .larga{grid-column:1/-1;background:var(--tinta);border-color:var(--tinta);color:#fff;font-weight:600}
+@media(max-width:760px){dialog[open]{display:block;overflow-y:auto}.quadro{height:auto;min-height:0}.quadro img{max-height:58dvh}.legenda{overflow:visible}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="capa"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/encantaria.jpg"><img src="img/ponte.jpg" alt="Pintura de palmeiras vermelhas da série Encantaria, de LIAL"></picture><div class="faixa"><h1>LIAL</h1><nav><a href="#obras">Obras</a><a href="#mapa">Mapa</a></nav></div></header>
+
+<section class="obras faixa" id="obras"><h2>Obras</h2><div class="filtros" id="filtros"></div><div id="grade"></div></section>
+
+<section class="mapa faixa" id="mapa"><div>
+  <svg id="svg" viewBox="0 0 790 795" role="group" aria-label="Mapa do Brasil com as cidades onde estão as obras"></svg>
+  <div><h2 id="mTit">Onde as obras estão</h2><p id="mTx"></p><div class="lugares" id="lugares"></div><ul class="aqui" id="aqui"></ul></div>
+</div></section>
+
+<footer class="faixa">LIAL</footer>
+
+<dialog id="ver" aria-labelledby="vTit"><div class="quadro"><img id="vImg" alt=""></div><div class="legenda"><h2 id="vTit"></h2><p id="vDados"></p><p id="vSit"></p><div class="acoes"><button class="larga" id="vMapa">Ver no mapa</button><button id="vAnt">Anterior</button><button id="vProx">Próxima</button><button id="vFechar" style="grid-column:1/-1">Fechar</button></div></div></dialog>
+
+<script src="mapa.js"></script>
+<script src="obras.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const data = d => /^\d{4}-\d\d$/.test(d || '') ? MES[+d.slice(5) - 1] + ' de ' + d.slice(0, 4) : esc(d);
+const nome = c => String(c || '').replace(/, [A-Z]{2}$/, '');
+const sit = o => `<span class="sit ${esc(String(o.situacao).split(' ')[0])}">${o.situacao === 'Vendida' && o.cidade ? 'Vendida para ' + esc(nome(o.cidade)) : esc(o.situacao)}</span>`;
+const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+let filtro = '', cidade = '', atual = 0, lista = [];
+
+const cidades = [...new Set(OBRAS.map(o => o.cidade).filter(Boolean))].map(c => ({c, L:OBRAS.filter(o => o.cidade === c), p:CIDADES[c]})).sort((a, b) => b.L.length - a.L.length);
+const X = l => (l + 74.2) * Math.cos(14 * Math.PI / 180) * 20, Y = l => (5.6 - l) * 20;
+
+function grade() {
+  const ops = ['', ...new Set(OBRAS.map(o => o.situacao))], rot = {'':'Todas','Disponível':'Disponíveis','Vendida':'Vendidas'};
+  $('filtros').innerHTML = ops.map(s => `<button data-f="${esc(s)}" aria-pressed="${s === filtro}">${esc(rot[s] || s)} (${s ? OBRAS.filter(o => o.situacao === s).length : OBRAS.length})</button>`).join('');
+  $('grade').innerHTML = OBRAS.map((o, i) => filtro && o.situacao !== filtro ? '' : `<button class="obra" data-o="${i}"><img src="${esc(o.foto)}" width="${+o.largura}" height="${+o.altura}" loading="lazy" alt="${esc(o.titulo)}"><strong>${esc(o.titulo)}</strong><span>${data(o.data)}, ${esc(o.medidas)} cm</span>${o.situacao === 'Vendida' ? '' : `<span>${esc(nome(o.cidade))}</span>`}${sit(o)}</button>`).join('');
+}
+function mapa() {
+  $('svg').innerHTML = ESTADOS.map(d => `<path class="uf" d="${d}"/>`).join('') + cidades.filter(k => k.p).map(k => { const x = X(k.p[1]), y = Y(k.p[0]), r = 20 + Math.min(16, k.L.length * 1.4), esq = x > 560; return `<g class="pino" tabindex="0" role="button" aria-pressed="${k.c === cidade}" aria-label="${esc(nome(k.c))}, ${pl(k.L.length, 'obra', 'obras')}" data-c="${esc(k.c)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="halo" r="${r + 8}"/><circle r="${r}"/><text class="n" dy=".35em">${k.L.length}</text><text class="c" x="${esq ? -r - 16 : r + 16}" dy=".35em"${esq ? ' text-anchor="end"' : ''}>${esc(nome(k.c))}</text></g>`; }).join('');
+  $('lugares').innerHTML = cidades.map(k => `<button data-c="${esc(k.c)}" aria-pressed="${k.c === cidade}">${esc(nome(k.c))} (${k.L.length})</button>`).join('');
+  const k = cidades.find(x => x.c === cidade), v = k ? k.L.filter(o => o.situacao === 'Vendida').length : 0;
+  $('mTx').textContent = k ? pl(k.L.length, 'obra', 'obras') + ' em ' + nome(k.c) + (v ? ', ' + pl(v, 'vendida', 'vendidas') : '') + '.' : '';
+  $('aqui').innerHTML = k ? k.L.map(o => `<li><button data-o="${OBRAS.indexOf(o)}"><img src="${esc(o.foto)}" loading="lazy" alt="">${esc(o.titulo)}<span class="sit ${esc(String(o.situacao).split(' ')[0])}">${esc(o.situacao)}</span></button></li>`).join('') : '';
+}
+function ver(i) {
+  atual = i; const o = OBRAS[i]; $('vImg').src = o.foto; $('vImg').alt = o.titulo; $('vTit').textContent = o.titulo;
+  $('vDados').innerHTML = [data(o.data), esc(o.tecnica), o.medidas && esc(o.medidas) + ' cm', o.serie && 'Série ' + esc(o.serie)].filter(Boolean).join('<br>');
+  $('vSit').innerHTML = sit(o) + (o.situacao !== 'Vendida' && o.cidade ? `<br>Está em ${esc(nome(o.cidade))}` : ''); $('vMapa').hidden = !o.cidade;
+  if (!$('ver').open) $('ver').showModal(); $('ver').scrollTop = 0;
+}
+const passo = n => { const p = lista.indexOf(atual); ver(lista[(p + n + lista.length) % lista.length]); };
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-o]'), c = e.target.closest('[data-c]'), f = e.target.closest('[data-f]');
+  if (o) { lista = [...o.closest('#grade,#aqui').querySelectorAll('[data-o]')].map(b => +b.dataset.o); ver(+o.dataset.o); }
+  else if (c) { const svg = !!c.closest('svg'); cidade = c.dataset.c; mapa(); [...document.querySelectorAll(svg ? '.pino' : '#lugares button')].find(b => b.dataset.c === cidade)?.focus({preventScroll:true}); }
+  else if (f) { filtro = f.dataset.f; grade(); [...document.querySelectorAll('[data-f]')].find(b => b.dataset.f === filtro)?.focus({preventScroll:true}); }
+});
+$('svg').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pino')) { e.preventDefault(); e.target.closest('.pino').dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
+$('vFechar').onclick = () => $('ver').close(); $('vAnt').onclick = () => passo(-1); $('vProx').onclick = () => passo(1);
+$('ver').addEventListener('keydown', e => { if (e.key === 'ArrowRight') passo(1); if (e.key === 'ArrowLeft') passo(-1); });
+$('vMapa').onclick = () => { cidade = OBRAS[atual].cidade; $('ver').close(); mapa(); $('mapa').scrollIntoView(); };
+cidade = cidades[0]?.c || ''; grade(); mapa();
+</script>
+</body>
+</html>
